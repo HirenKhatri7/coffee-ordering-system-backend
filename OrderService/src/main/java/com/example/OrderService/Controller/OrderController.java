@@ -4,6 +4,7 @@ import com.example.OrderService.Entity.Order;
 import com.example.OrderService.Entity.OrderRequest;
 import com.example.OrderService.Security.JwtValidationService;
 import com.example.OrderService.Service.OrderService;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
@@ -20,7 +21,7 @@ public class OrderController {
 
 
     @PostMapping("/")
-    public Order placeOrder(@RequestBody OrderRequest orderRequest, @RequestHeader("Authorization") String token){
+    public Order placeOrder(@Valid @RequestBody OrderRequest orderRequest, @RequestHeader("Authorization") String token){
 
 
         if (token != null && token.startsWith("Bearer ")) {

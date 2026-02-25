@@ -59,9 +59,10 @@ Before running the services, you must configure the following environment variab
 | Variable | Description |
 | :--- | :--- |
 | `SQL_PASSWORD` | Your local MySQL root password. |
-| `JWT_SECRET` | A secure secret key for signing JWT tokens. |
+| `JWT_SECRET` | A secure Base64-encoded secret key for signing JWT tokens. |
 | `RAZORPAY_KEYID` | Your Razorpay API Key ID. |
 | `RAZORPAY_SECRET` | Your Razorpay API Secret. |
+| `KAFKA_BOOTSTRAP_SERVERS` | Kafka broker address (defaults to `localhost:9092` if not set). |
 
 ### Installation
 
@@ -102,21 +103,26 @@ To ensure proper functionality, start the services in the following order:
 
 Once all services are running, you can access the API via the Gateway at `http://localhost:8080`.
 
+> **Note:** All endpoints except `/auth/register` and `/auth/login` require a valid `Authorization: Bearer <token>` header. The API Gateway validates the JWT before routing the request to the downstream service.
+
 ### **Auth & Users**
 * `POST /auth/register` - Register a new user.
 * `POST /auth/login` - Login and get JWT token.
 
 ### **Coffee**
 * `GET /coffee/` - List all coffees.
-* `POST /coffee/` - Add a new coffee.
+* `POST /coffee/` - Add a new coffee (Requires `Authorization: Bearer <token>`).
+* `GET /coffee/{id}` - Get coffee by ID (Requires `Authorization: Bearer <token>`).
+* `DELETE /coffee/{id}` - Delete coffee by ID (Requires `Authorization: Bearer <token>`).
 
 ### **Orders**
 * `POST /orders/` - Place an order (Requires `Authorization: Bearer <token>`).
-* `GET /orders/{userId}` - Get orders for a user.
+* `GET /orders/` - Get all orders (Requires `Authorization: Bearer <token>`).
+* `GET /orders/{userId}` - Get orders for a user (Requires `Authorization: Bearer <token>`).
 
 ### **Payments**
-* `POST /payments/initiate` - Initiate a Razorpay payment.
-* `POST /payments/verify` - Verify payment signature.
+* `POST /payments/initiate` - Initiate a Razorpay payment (Requires `Authorization: Bearer <token>`).
+* `POST /payments/verify` - Verify payment signature (Requires `Authorization: Bearer <token>`).
 
 ##  Contributing
 

@@ -4,6 +4,7 @@ package com.example.paymentService.config;
 import com.example.paymentService.DTO.PaymentSuccessEvent;
 import org.apache.kafka.clients.consumer.ConsumerConfig;
 import org.apache.kafka.common.serialization.StringDeserializer;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.kafka.config.ConcurrentKafkaListenerContainerFactory;
@@ -16,6 +17,9 @@ import java.util.Map;
 @Configuration
 public class kafkaConsumerConfig {
 
+    @Value("${spring.kafka.bootstrap-servers}")
+    private String bootstrapServers;
+
     @Bean
     public ConsumerFactory<String, PaymentSuccessEvent> paymentSuccessEventConsumerFactory(){
         JacksonJsonDeserializer<PaymentSuccessEvent> deserializer = new JacksonJsonDeserializer<>(PaymentSuccessEvent.class);
@@ -27,7 +31,7 @@ public class kafkaConsumerConfig {
         @Bean
         public Map consumerConfig(){
             Map props = new HashMap();
-            props.put(ConsumerConfig.BOOTSTRAP_SERVERS_CONFIG, "localhost:9092");
+            props.put(ConsumerConfig.BOOTSTRAP_SERVERS_CONFIG, bootstrapServers);
             props.put(ConsumerConfig.GROUP_ID_CONFIG,"payment-group");
             return props;
         }

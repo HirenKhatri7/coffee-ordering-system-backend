@@ -6,6 +6,7 @@ import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Component;
@@ -16,6 +17,7 @@ import java.util.ArrayList;
 
 @Component
 @RequiredArgsConstructor
+@Slf4j
 public class JwtAuthFilter extends OncePerRequestFilter {
     private final JwtService jwtService;
 
@@ -26,7 +28,7 @@ public class JwtAuthFilter extends OncePerRequestFilter {
         final String username;
         final String jwt;
         final String authHeader = request.getHeader("Authorization");
-        System.out.println(authHeader);
+        log.debug("Authorization header: {}", authHeader);
 
         if(authHeader == null || !authHeader.startsWith("Bearer ")){
             filterChain.doFilter(request,response);
@@ -34,10 +36,10 @@ public class JwtAuthFilter extends OncePerRequestFilter {
         }
         jwt = authHeader.substring(7);
         username = jwtService.extractUsername(jwt);
-        System.out.println(username);
+        log.debug("Extracted username from JWT: {}", username);
 
         if(authHeader != null && SecurityContextHolder.getContext().getAuthentication() == null){
-            System.out.println(jwtService.isTokenValid(jwt));
+            log.debug("JWT valid: {}", jwtService.isTokenValid(jwt));
             if(jwtService.isTokenValid(jwt)){
                 UsernamePasswordAuthenticationToken auth = new UsernamePasswordAuthenticationToken(
                         username,

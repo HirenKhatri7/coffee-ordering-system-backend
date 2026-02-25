@@ -11,6 +11,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.userdetails.UserDetails;
+import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -29,7 +30,7 @@ public class AuthController {
     private final AuthService authService;
 
     @PostMapping("/login")
-    public ResponseEntity<String> authenticate(@RequestBody AuthRequest request) {
+    public ResponseEntity<String> authenticate(@Valid @RequestBody AuthRequest request) {
         authenticationManager.authenticate(
                 new UsernamePasswordAuthenticationToken(request.getUsername(), request.getPassword())
         );
@@ -39,7 +40,7 @@ public class AuthController {
         return ResponseEntity.ok(jwtService.generateToken(user,claims));
     }
     @PostMapping("/register")
-    public ResponseEntity<String> register(@RequestBody UserDTO request) {
+    public ResponseEntity<String> register(@Valid @RequestBody UserDTO request) {
         return ResponseEntity.ok(authService.register(request));
     }
 }

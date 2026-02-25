@@ -2,6 +2,7 @@ package com.example.CoffeeService.Controller;
 import com.example.CoffeeService.DTO.CoffeeDTO;
 import com.example.CoffeeService.Entity.Coffee;
 import com.example.CoffeeService.Service.CoffeeService;
+import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -26,7 +27,7 @@ public class CoffeeController {
     }
 
     @PostMapping("/")
-    public Coffee addCoffee(@RequestBody CoffeeDTO coffee){
+    public Coffee addCoffee(@Valid @RequestBody CoffeeDTO coffee){
         return coffeeService.saveCoffee(coffee);
     }
 

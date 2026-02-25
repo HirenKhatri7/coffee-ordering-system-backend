@@ -44,3 +44,6 @@ eureka:
       defaultZone: http://localhost:8761/eureka/
   instance:
     preferIpAddress: true
+
+jwt:
+  SECRET: ${JWT_SECRET}

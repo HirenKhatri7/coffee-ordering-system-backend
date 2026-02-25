@@ -12,6 +12,7 @@ import org.json.JSONObject;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 @Service
 @RequiredArgsConstructor
@@ -41,6 +42,7 @@ public class PaymentService {
         return payment.getRazorpayOrderId();
     }
 
+    @Transactional
     public boolean verifyPayment(String orderId, String paymentId, String signature) {
         try {
             // 1. Create a signature string using the order_id and payment_id
